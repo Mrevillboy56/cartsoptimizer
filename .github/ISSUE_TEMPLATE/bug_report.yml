@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a crash, visual problem, or minecart behavior that is not working correctly.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please test the latest release first.
+  - type: input
+    id: mod-version
+    attributes:
+      label: X-Bow PvP version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: minecraft
+    attributes:
+      label: Minecraft and Fabric Loader version
+      placeholder: "Minecraft 1.21.11 / Fabric Loader 0.20.1"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Explain what you saw and what you expected to happen.
+      placeholder: "The placement preview..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Enable...
+        2. Place...
+        3. Aim at...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Crash report or latest.log
+      description: Paste the relevant part here. Remove personal information first.
+      render: text
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: List the other mods in the instance, especially rendering or client utility mods.

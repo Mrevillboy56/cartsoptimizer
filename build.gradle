@@ -20,6 +20,14 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+
+	// Dev only. Boots the runClient straight into the saved test world so testing does
+	// not need a menu click every time. Does not change the built mod jar at all.
+	runs {
+		client {
+			programArgs "--quickPlaySingleplayer", "New World"
+		}
+	}
 }
 
 dependencies {

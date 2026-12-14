@@ -8,3 +8,6 @@ run/
 *.iws
 *.ipr
 icon_*.png
+.runclient.pid
+tools/PixelIcon/bin/
+tools/PixelIcon/obj/

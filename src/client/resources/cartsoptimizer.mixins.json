@@ -5,7 +5,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"client": [
 		"MinecartTNTMixin",
-		"FireOverlayMixin"
+		"MinecartPlaceMixin",
+		"MinecraftAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

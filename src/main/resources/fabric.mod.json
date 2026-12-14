@@ -2,13 +2,13 @@
 	"schemaVersion": 1,
 	"id": "cartsoptimizer",
 	"version": "${version}",
-	"name": "CartsOptimizer",
-	"description": "Client-side QoL for TNT-minecart fights: clears dead carts instantly, shows where a cart will spawn, outlines nearby minecarts in PvP, and counts down to explosion. Visual-only on your own game.",
+	"name": "X-Bow PvP",
+	"description": "X-Bow PvP makes TNT minecart combat clearer with visible hitboxes, placement previews, fuse timing, and client-side visual cleanup.",
 	"authors": [
 		"Mrevillboy_56"
 	],
 	"contact": {
-		"homepage": "https://github.com/Mrevillboy56/cartsoptimizer",
+		"homepage": "https://modrinth.com/mod/cartsoptimizer",
 		"sources": "https://github.com/Mrevillboy56/cartsoptimizer",
 		"issues": "https://github.com/Mrevillboy56/cartsoptimizer/issues"
 	},
@@ -33,6 +33,12 @@
 		"fabric-api": "*"
 	},
 	"suggests": {
-		"modmenu": "*"
+		"modmenu": "*",
+		"silicon": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"update_checker": true
+		}
 	}
 }

@@ -44,10 +44,10 @@ public class MinecartTNTMixin {
                         Math.max(0, self.getFuse() - 1));
             }
         }
-        if (!cartsoptimizer$seenPrimed) {
+        if (!ModState.get().settings().explodeCleanup) {
             return;
         }
-        if (!ModState.get().settings().explodeCleanup) {
+        if (!cartsoptimizer$seenPrimed) {
             return;
         }
 

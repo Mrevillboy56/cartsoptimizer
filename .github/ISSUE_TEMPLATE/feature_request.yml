@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a focused improvement for TNT minecart PvP.
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would this improve?
+      description: Describe the situation in a real fight where the current mod falls short.
+      placeholder: "When placing carts on a tight rail line..."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the mod do?
+      description: Explain the behavior you want to see in-game.
+      placeholder: "Show a clearer placement indicator..."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Tell us what you tried already or how you currently work around it.

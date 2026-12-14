@@ -3,35 +3,24 @@ package com.cartsoptimizer;
 import com.cartsoptimizer.config.CartSettings;
 import com.cartsoptimizer.hud.FuseHud;
 import com.cartsoptimizer.render.PlacementPreview;
-import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
-// Entry point. The cleanup happens in MinecartTNTMixin, the box in PlacementPreview and
-// the countdown in FuseHud; here we wire the keys, the /cartsopt command and the HUD.
+// Wires the mod together. Only input is /cartsopt <thing> to flip one setting.
 public class CartsOptimizerClient implements ClientModInitializer {
-
-    private static KeyMapping keyToggle, keyPreview, keyHitbox;
 
     @Override
     public void onInitializeClient() {
         ModState.init();
-        keybinds();
         command();
-
-        ClientTickEvents.END_CLIENT_TICK.register(this::tick);
 
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
                 Identifier.fromNamespaceAndPath("cartsoptimizer", "fuse"), FuseHud::render);
@@ -39,83 +28,70 @@ public class CartsOptimizerClient implements ClientModInitializer {
         WorldRenderEvents.AFTER_ENTITIES.register(PlacementPreview::render);
     }
 
-    private static void keybinds() {
-        var cat = KeyMapping.Category.GAMEPLAY;
-        keyToggle = bind("toggle", GLFW.GLFW_KEY_F9, cat);
-        keyPreview = bind("preview", GLFW.GLFW_KEY_F7, cat);
-        keyHitbox = bind("hitbox", GLFW.GLFW_KEY_F6, cat);
-    }
-
-    private static KeyMapping bind(String id, int code, KeyMapping.Category cat) {
-        return KeyBindingHelper.registerKeyBinding(
-                new KeyMapping("key.cartsoptimizer." + id, InputConstants.Type.KEYSYM, code, cat));
-    }
-
-    // /cartsopt for anyone who would rather type than bind a key. Touches nothing on the
-    // server.
+    // /cartsopt <thing> flips one client-only setting and reports it in chat.
     private static void command() {
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) ->
-                dispatcher.register(ClientCommandManager.literal("cartsopt")
-                        .executes(ctx -> setOn(ctx.getSource(), !ModState.get().settings().explodeCleanup))
-                        .then(ClientCommandManager.literal("on")
-                                .executes(ctx -> setOn(ctx.getSource(), true)))
-                        .then(ClientCommandManager.literal("off")
-                                .executes(ctx -> setOn(ctx.getSource(), false)))
-                        .then(ClientCommandManager.literal("preview").executes(ctx -> {
-                            CartSettings s = ModState.get().settings();
-                            s.placementPreview = !s.placementPreview;
-                            s.save();
-                            ctx.getSource().sendFeedback(Component.literal("cartsopt preview " + (s.placementPreview ? "on" : "off")));
-                            return 1;
-                        }))
-                        .then(ClientCommandManager.literal("hud").executes(ctx -> {
-                            CartSettings s = ModState.get().settings();
-                            s.fuseHud = !s.fuseHud;
-                            s.save();
-                            ctx.getSource().sendFeedback(Component.literal("cartsopt hud " + (s.fuseHud ? "on" : "off")));
-                            return 1;
-                        }))
-                        .then(ClientCommandManager.literal("hitbox").executes(ctx -> {
-                            CartSettings s = ModState.get().settings();
-                            s.hitbox = !s.hitbox;
-                            s.save();
-                            ctx.getSource().sendFeedback(Component.literal("cartsopt hitbox " + (s.hitbox ? "on" : "off")));
-                            return 1;
-                        }))
-                        .then(ClientCommandManager.literal("range").executes(ctx -> {
-                            CartSettings s = ModState.get().settings();
-                            s.hitboxRange = CartSettings.nextHitboxRange(s.hitboxRange);
-                            s.save();
-                            ctx.getSource().sendFeedback(Component.literal("cartsopt range " + s.hitboxRange));
-                            return 1;
-                        }))));
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {
+            LiteralArgumentBuilder<FabricClientCommandSource> root = ClientCommandManager.literal("cartsopt");
+            root.executes(ctx -> status(ctx.getSource()));
+            root.then(node("cleanup"));
+            root.then(node("fastplace"));
+            root.then(node("preview"));
+            root.then(node("hitbox"));
+            root.then(node("fuse"));
+            root.then(node("dropbox"));
+            root.then(node("range"));
+            dispatcher.register(root);
+        });
     }
 
-    private static int setOn(FabricClientCommandSource src, boolean on) {
+    private static LiteralArgumentBuilder<FabricClientCommandSource> node(String name) {
+        return ClientCommandManager.literal(name).executes(ctx -> flip(ctx.getSource(), name));
+    }
+
+    private static int status(FabricClientCommandSource src) {
         CartSettings s = ModState.get().settings();
-        s.explodeCleanup = on;
-        s.save();
-        src.sendFeedback(Component.literal("cartsopt " + (on ? "on" : "off")));
+        src.sendFeedback(Component.literal(
+                "cartsopt cleanup=" + s.explodeCleanup
+                        + " preview=" + s.placementPreview
+                        + " fastplace=" + s.fastPlace
+                        + " hitbox=" + s.hitbox
+                        + " fuse=" + s.fuseHud
+                        + " dropbox=" + s.dropBox
+                        + " range=" + s.hitboxRange));
         return 1;
     }
 
-    private void tick(Minecraft mc) {
+    private static int flip(FabricClientCommandSource src, String what) {
         CartSettings s = ModState.get().settings();
-        boolean dirty = false;
-        while (keyToggle.consumeClick()) {
-            s.explodeCleanup = !s.explodeCleanup;
-            dirty = true;
-        }
-        while (keyPreview.consumeClick()) {
-            s.placementPreview = !s.placementPreview;
-            dirty = true;
-        }
-        while (keyHitbox.consumeClick()) {
-            s.hitbox = !s.hitbox;
-            dirty = true;
-        }
-        if (dirty) {
+        boolean state;
+        if (what.equals("range")) {
+            s.hitboxRange = nextRange(s.hitboxRange);
             s.save();
+            src.sendFeedback(Component.literal("cartsopt range " + s.hitboxRange));
+            return 1;
         }
+        switch (what) {
+            case "cleanup" -> state = s.explodeCleanup = !s.explodeCleanup;
+            case "fastplace" -> state = s.fastPlace = !s.fastPlace;
+            case "preview" -> state = s.placementPreview = !s.placementPreview;
+            case "hitbox" -> state = s.hitbox = !s.hitbox;
+            case "fuse" -> state = s.fuseHud = !s.fuseHud;
+            case "dropbox" -> state = s.dropBox = !s.dropBox;
+            default -> state = false;
+        }
+        s.save();
+        src.sendFeedback(Component.literal("cartsopt " + what + " " + (state ? "on" : "off")));
+        return 1;
     }
+
+    private static int nextRange(int current) {
+        int[] ranges = CartSettings.HITBOX_RANGES;
+        for (int i = 0; i < ranges.length; i++) {
+            if (ranges[i] == current) {
+                return ranges[(i + 1) % ranges.length];
+            }
+        }
+        return ranges[0];
+    }
+
 }
