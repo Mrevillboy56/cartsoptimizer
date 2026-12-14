@@ -6,12 +6,17 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.vehicle.minecart.MinecartTNT;
+import java.util.List;
 
 // Exact countdown to the nearest primed TNT cart you can see in range. It reads the
 // cart's real fuse, so the number is the actual ticks left, not a guess. Turns amber
 // then red as it runs out, the same way the anchor and crystal helpers colour their
 // counters.
 public final class FuseHud {
+
+    private static List<MinecartTNT> cachedCarts = List.of();
+    private static MinecartTNT cachedNearest;
+    private static long cachedTick = Long.MIN_VALUE;
 
     private FuseHud() {
     }
@@ -25,18 +30,26 @@ public final class FuseHud {
             return;
         }
 
-        MinecartTNT nearest = null;
-        double best = Double.MAX_VALUE;
-        for (MinecartTNT cart : mc.level.getEntitiesOfClass(MinecartTNT.class, mc.player.getBoundingBox().inflate(24.0))) {
-            if (!cart.isPrimed()) {
-                continue;
-            }
-            double d = cart.distanceToSqr(mc.player);
-            if (d < best) {
-                best = d;
-                nearest = cart;
+        long gameTick = mc.level.getGameTime();
+        if (cachedTick != gameTick) {
+            cachedTick = gameTick;
+            cachedCarts = List.copyOf(mc.level.getEntitiesOfClass(MinecartTNT.class,
+                    mc.player.getBoundingBox().inflate(24.0)));
+            cachedNearest = null;
+            double nearestDistance = Double.MAX_VALUE;
+            for (MinecartTNT cart : cachedCarts) {
+                if (!cart.isPrimed()) {
+                    continue;
+                }
+                double distance = cart.distanceToSqr(mc.player);
+                if (distance < nearestDistance) {
+                    nearestDistance = distance;
+                    cachedNearest = cart;
+                }
             }
         }
+
+        MinecartTNT nearest = cachedNearest;
         if (nearest == null) {
             return;
         }

@@ -55,7 +55,6 @@ public class MinecartTNTMixin {
         // fuse. When it reaches our frozen threshold we drop our copy; the server still
         // explodes and removes the real cart exactly as before.
         if (self.getFuse() <= cartsoptimizer$clearAt) {
-            ModState.get().stats().cleanups++;
             self.discard();
         }
     }

@@ -38,7 +38,6 @@ If you have Mod Menu installed, CartsOptimizer shows up there with a config scre
 | Key | Action |
 | --- | --- |
 | `F9` | Toggle dead-cart cleanup |
-| `F8` | Toggle debug line |
 | `F7` | Toggle rail placement box |
 | `F6` | Toggle minecart hitbox outlines |
 
@@ -54,7 +53,6 @@ All client-side, nothing sent to the server.
 - `/cartsopt hud` — toggle the fuse countdown
 - `/cartsopt hitbox` — toggle minecart hitbox outlines
 - `/cartsopt range` — cycle hitbox range (32 → 64 → 96 → 128)
-- `/cartsopt debug` — toggle the debug line
 
 ## Config file
 
@@ -66,7 +64,6 @@ Settings also live in `config/cartsoptimizer.properties`:
 - `fuseHud` — fuse countdown (default `true`)
 - `hitbox` — minecart hitbox outlines (default `true`)
 - `hitboxRange` — hitbox range in blocks; supported values are `32`, `64`, `96`, and `128` (default `64`)
-- `debug` — status line (default `false`)
 
 ## Modrinth publishing notes
 

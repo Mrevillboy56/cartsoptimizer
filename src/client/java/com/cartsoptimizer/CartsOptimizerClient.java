@@ -1,7 +1,6 @@
 package com.cartsoptimizer;
 
 import com.cartsoptimizer.config.CartSettings;
-import com.cartsoptimizer.hud.DebugText;
 import com.cartsoptimizer.hud.FuseHud;
 import com.cartsoptimizer.render.PlacementPreview;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -24,7 +23,7 @@ import org.lwjgl.glfw.GLFW;
 // the countdown in FuseHud; here we wire the keys, the /cartsopt command and the HUD.
 public class CartsOptimizerClient implements ClientModInitializer {
 
-    private static KeyMapping keyToggle, keyDebug, keyPreview, keyHitbox;
+    private static KeyMapping keyToggle, keyPreview, keyHitbox;
 
     @Override
     public void onInitializeClient() {
@@ -35,8 +34,6 @@ public class CartsOptimizerClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
 
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
-                Identifier.fromNamespaceAndPath("cartsoptimizer", "debug"), DebugText::render);
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
                 Identifier.fromNamespaceAndPath("cartsoptimizer", "fuse"), FuseHud::render);
 
         WorldRenderEvents.AFTER_ENTITIES.register(PlacementPreview::render);
@@ -45,7 +42,6 @@ public class CartsOptimizerClient implements ClientModInitializer {
     private static void keybinds() {
         var cat = KeyMapping.Category.GAMEPLAY;
         keyToggle = bind("toggle", GLFW.GLFW_KEY_F9, cat);
-        keyDebug = bind("debug", GLFW.GLFW_KEY_F8, cat);
         keyPreview = bind("preview", GLFW.GLFW_KEY_F7, cat);
         keyHitbox = bind("hitbox", GLFW.GLFW_KEY_F6, cat);
     }
@@ -79,13 +75,6 @@ public class CartsOptimizerClient implements ClientModInitializer {
                             ctx.getSource().sendFeedback(Component.literal("cartsopt hud " + (s.fuseHud ? "on" : "off")));
                             return 1;
                         }))
-                        .then(ClientCommandManager.literal("debug").executes(ctx -> {
-                            CartSettings s = ModState.get().settings();
-                            s.debug = !s.debug;
-                            s.save();
-                            ctx.getSource().sendFeedback(Component.literal("cartsopt debug " + (s.debug ? "on" : "off")));
-                            return 1;
-                        }))
                         .then(ClientCommandManager.literal("hitbox").executes(ctx -> {
                             CartSettings s = ModState.get().settings();
                             s.hitbox = !s.hitbox;
@@ -115,10 +104,6 @@ public class CartsOptimizerClient implements ClientModInitializer {
         boolean dirty = false;
         while (keyToggle.consumeClick()) {
             s.explodeCleanup = !s.explodeCleanup;
-            dirty = true;
-        }
-        while (keyDebug.consumeClick()) {
-            s.debug = !s.debug;
             dirty = true;
         }
         while (keyPreview.consumeClick()) {

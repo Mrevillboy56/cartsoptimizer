@@ -74,7 +74,7 @@ public final class CartsConfigScreen extends Screen {
     }
 
     private static Component earlyLabel() {
-        return Component.literal("Early clear: " + ModState.get().settings().earlyTicksCap + " ticks");
+        return Component.literal("Latency compensation: " + ModState.get().settings().earlyTicksCap + " ticks");
     }
 
     private static Component previewLabel() {
@@ -102,9 +102,6 @@ public final class CartsConfigScreen extends Screen {
         // text on top of the widgets.
         super.render(g, mouseX, mouseY, partialTick);
         g.drawCenteredString(this.font, this.title, this.width / 2, this.height / 2 - 78, 0xFFFFFF);
-        g.drawCenteredString(this.font,
-                Component.literal("The rail survives the blast; this just clears the dead cart sooner."),
-                this.width / 2, this.height / 2 + 66, 0xFFAAAAAA);
     }
 
     @Override

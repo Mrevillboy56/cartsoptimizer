@@ -22,7 +22,7 @@ public final class CartSettings {
     public boolean fuseHud = true;          // exact countdown to the nearest primed cart
     public boolean hitbox = true;           // red outline around nearby placed minecarts (PvP)
     public int hitboxRange = 64;            // how far away carts get outlined, in blocks
-    public boolean debug = false;           // status line, toggled with F8 or /cartsopt debug
+    public boolean reduceParticles = true;  // skip client smoke particles from primed carts (less fire spam)
 
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("cartsoptimizer.properties");
 
@@ -42,7 +42,6 @@ public final class CartSettings {
         c.fuseHud = flag(p, "fuseHud", c.fuseHud);
         c.hitbox = flag(p, "hitbox", c.hitbox);
         c.hitboxRange = validHitboxRange(ii(p, "hitboxRange", c.hitboxRange));
-        c.debug = flag(p, "debug", c.debug);
         c.earlyTicksCap = clamp(ii(p, "earlyTicksCap", c.earlyTicksCap), 0, 10);
         return c;
     }
@@ -54,7 +53,6 @@ public final class CartSettings {
         p.setProperty("fuseHud", Boolean.toString(fuseHud));
         p.setProperty("hitbox", Boolean.toString(hitbox));
         p.setProperty("hitboxRange", Integer.toString(hitboxRange));
-        p.setProperty("debug", Boolean.toString(debug));
         p.setProperty("earlyTicksCap", Integer.toString(earlyTicksCap));
         try {
             Files.createDirectories(FILE.getParent());

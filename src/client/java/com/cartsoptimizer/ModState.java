@@ -11,13 +11,11 @@ public final class ModState {
     private static ModState inst;
 
     private final CartSettings settings;
-    private final Stats stats;
     private int smoothedPing = -1;
     private long lastPingSampleTick = Long.MIN_VALUE;
 
     private ModState() {
         settings = CartSettings.load();
-        stats = new Stats();
     }
 
     public static ModState get() {
@@ -33,10 +31,6 @@ public final class ModState {
 
     public CartSettings settings() {
         return settings;
-    }
-
-    public Stats stats() {
-        return stats;
     }
 
     // How many ticks before the bang we stop showing the dead cart. The client sees the
