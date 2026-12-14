@@ -1,8 +1,6 @@
-# X-Bow PvP
+# CartsOptimizer
 
-X-Bow PvP is a lightweight Fabric client mod for TNT minecart fights. It keeps the important information in the world where you need it: minecart hitboxes, placement previews, fuse timing, and dropped carts.
-
-The internal mod ID remains `cartsoptimizer` for compatibility with existing installs and configuration files.
+CartsOptimizer is a lightweight Fabric client mod for TNT minecart fights. It keeps the important information in the world where you need it: minecart hitboxes, placement previews, fuse timing, and dropped carts.
 
 A client side quality-of-life mod for TNT minecart fights, for Minecraft Java 1.21.11 on Fabric. Silicon is an optional companion that can manage CartsOptimizer updates in its own update screen.
 

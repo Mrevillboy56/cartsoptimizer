@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "cartsoptimizer",
 	"version": "${version}",
-	"name": "X-Bow PvP",
-	"description": "X-Bow PvP makes TNT minecart combat clearer with visible hitboxes, placement previews, fuse timing, and client-side visual cleanup.",
+	"name": "CartsOptimizer",
+	"description": "CartsOptimizer makes TNT minecart combat clearer with visible hitboxes, placement previews, fuse timing, and client-side visual cleanup.",
 	"authors": [
 		"Mrevillboy_56"
 	],

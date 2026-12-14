@@ -11,7 +11,7 @@ body:
   - type: input
     id: mod-version
     attributes:
-      label: X-Bow PvP version
+      label: CartsOptimizer version
       placeholder: "0.1.0"
     validations:
       required: true
