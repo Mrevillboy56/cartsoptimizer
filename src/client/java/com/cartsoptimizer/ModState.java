@@ -12,6 +12,8 @@ public final class ModState {
 
     private final CartSettings settings;
     private final Stats stats;
+    private int smoothedPing = -1;
+    private long lastPingSampleTick = Long.MIN_VALUE;
 
     private ModState() {
         settings = CartSettings.load();
@@ -37,13 +39,13 @@ public final class ModState {
         return stats;
     }
 
-    // How many ticks before the bang we stop showing the dead cart. The client's fuse
-    // lags the server's fuse by one-way latency (ping/2), so clearing at that many ticks
-    // drops our copy right when the server explodes: never before the bang, never so late
-    // that the dead cart keeps blocking the rail. Capped so it never pops visibly early.
-    // Zero means only clear at fuse zero, i.e. no early clear.
+    // How many ticks before the bang we stop showing the dead cart. The client sees the
+    // server's fuse with roughly half the round-trip delay, plus a server tick boundary.
+    // Sampling once per game tick and smoothing the ping keeps one bad latency spike from
+    // changing the cleanup point for the next cart.
     public int earlyTicks() {
-        int byPing = (pingMs() + 99) / 100;
+        int ping = pingMs();
+        int byPing = ping == 0 ? 0 : (ping + 99) / 100 + 1;
         int cap = Math.max(0, settings().earlyTicksCap);
         return Math.min(byPing, cap);
     }
@@ -51,9 +53,23 @@ public final class ModState {
     public int pingMs() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.getConnection() == null || mc.player == null) {
+            smoothedPing = -1;
+            lastPingSampleTick = Long.MIN_VALUE;
             return 0;
         }
+        long gameTick = mc.level == null ? Long.MIN_VALUE : mc.level.getGameTime();
+        if (gameTick == lastPingSampleTick) {
+            return Math.max(0, smoothedPing);
+        }
+        lastPingSampleTick = gameTick;
         PlayerInfo info = mc.getConnection().getPlayerInfo(mc.player.getUUID());
-        return info == null ? 0 : info.getLatency();
+        int measured = info == null ? 0 : Math.max(0, info.getLatency());
+        if (measured == 0) {
+            return Math.max(0, smoothedPing);
+        }
+        smoothedPing = smoothedPing < 0
+                ? measured
+                : (smoothedPing * 3 + measured + 2) / 4;
+        return smoothedPing;
     }
 }

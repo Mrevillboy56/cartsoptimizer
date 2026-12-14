@@ -17,7 +17,7 @@ public final class CartSettings {
     public static final int[] HITBOX_RANGES = {32, 64, 96, 128};
 
     public boolean explodeCleanup = true;   // clear the dead cart the instant it blows
-    public int earlyTicksCap = 3;           // most ticks to clear before the bang, one tick is 50ms
+    public int earlyTicksCap = 5;           // maximum ticks to clear before the bang, one tick is 50ms
     public boolean placementPreview = true; // yellow ghost box on the rail you are aiming at
     public boolean fuseHud = true;          // exact countdown to the nearest primed cart
     public boolean hitbox = true;           // red outline around nearby placed minecarts (PvP)

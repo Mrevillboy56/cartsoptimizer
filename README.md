@@ -26,7 +26,7 @@ The placement outline is deliberately in-world rather than a dashboard: hold a m
 If you have Mod Menu installed, CartsOptimizer shows up there with a config screen. Every setting is saved the instant you tap it:
 
 - **Dead-cart cleanup** on / off
-- **Early clear** — how many ticks early to clear (0–10, default 3)
+- **Early clear** — how many ticks early to clear (0–10, default 5)
 - **Rail placement box** on / off
 - **Fuse countdown** on / off
 - **Minecart hitbox outlines** on / off
@@ -61,7 +61,7 @@ All client-side, nothing sent to the server.
 Settings also live in `config/cartsoptimizer.properties`:
 
 - `explodeCleanup` — clear the dead cart at the end of the fuse (default `true`)
-- `earlyTicksCap` — most ticks to clear before the bang, one tick is 50ms (default `3`)
+- `earlyTicksCap` — maximum ticks to clear before the bang, one tick is 50ms (default `5`)
 - `placementPreview` — rail placement box (default `true`)
 - `fuseHud` — fuse countdown (default `true`)
 - `hitbox` — minecart hitbox outlines (default `true`)
