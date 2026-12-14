@@ -7,7 +7,19 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report a problem. Please test the latest release first.
+        Thanks for taking the time to report a problem. Please search the existing issues first and test the latest release.
+        Drag screenshots directly into the screenshot field. Do not paste external links or upload executable files, archives, or unknown downloads.
+  - type: checkboxes
+    id: safety-checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and did not find the same problem.
+          required: true
+        - label: I will only share screenshots and plain-text logs, with personal information removed.
+          required: true
+    validations:
+      required: true
   - type: input
     id: mod-version
     attributes:
@@ -39,10 +51,16 @@ body:
         2. Place...
         3. Aim at...
   - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or video
+      description: Drag images directly into this box. Do not paste links to external websites or downloads.
+      placeholder: "Drop a screenshot here if it helps show the problem."
+  - type: textarea
     id: logs
     attributes:
       label: Crash report or latest.log
-      description: Paste the relevant part here. Remove personal information first.
+      description: Paste the relevant part as plain text. Remove usernames, server addresses, tokens, and other personal information first.
       render: text
   - type: textarea
     id: mods

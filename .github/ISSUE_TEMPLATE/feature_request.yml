@@ -4,6 +4,21 @@ title: "[Feature] "
 labels:
   - enhancement
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the existing issues before submitting. Use screenshots directly in the form instead of external links.
+  - type: checkboxes
+    id: safety-checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and did not find the same request.
+          required: true
+        - label: I will not include executable files, archives, unknown downloads, or suspicious links.
+          required: true
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:
@@ -25,3 +40,9 @@ body:
     attributes:
       label: Alternatives considered
       description: Tell us what you tried already or how you currently work around it.
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or video
+      description: Drag images directly into this box. Do not paste links to external websites or downloads.
+      placeholder: "Drop a screenshot here if it helps explain the idea."
