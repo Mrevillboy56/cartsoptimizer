@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "cartsoptimizer",
+	"version": "${version}",
+	"name": "CartsOptimizer",
+	"description": "Client-side QoL for TNT-minecart fights: clears dead carts instantly, shows where a cart will spawn, outlines nearby minecarts in PvP, and counts down to explosion. Visual-only on your own game.",
+	"authors": [
+		"Mrevillboy_56"
+	],
+	"contact": {
+		"homepage": "https://github.com/Mrevillboy56/cartsoptimizer",
+		"sources": "https://github.com/Mrevillboy56/cartsoptimizer",
+		"issues": "https://github.com/Mrevillboy56/cartsoptimizer/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/cartsoptimizer/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.cartsoptimizer.CartsOptimizerClient"
+		],
+		"modmenu": [
+			"com.cartsoptimizer.config.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"cartsoptimizer.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}
