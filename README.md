@@ -15,6 +15,12 @@ When a TNT minecart explodes, the dead cart stays on *your* screen until the ser
 
 Everything is client-side: it never changes server-side entities, reach, or actual hitboxes, and never sends extra packets. Server rules still take priority. Do not use the cleanup or outline features on multiplayer servers where client-side combat helpers are not allowed.
 
+## What you should feel in a real test
+
+The main optimization is the dead-cart wait, so it is easiest to notice on a remote server or a test server with real latency. In an integrated singleplayer world the client and server run together, so vanilla already removes the cart almost immediately and the difference can be nearly invisible. Test by priming a TNT cart, waiting for the explosion, and placing the next cart on the same rail; with latency, the local dead-cart copy is cleared before the server's removal packet arrives.
+
+The placement outline is deliberately in-world rather than a dashboard: hold a minecart, aim at a rail, and the outline shows the exact cart-sized spawn space. Green means the cart can fit, yellow means TNT minecart, and red means another cart is occupying the space.
+
 ## Config (Mod Menu)
 
 If you have Mod Menu installed, CartsOptimizer shows up there with a config screen. Every setting is saved the instant you tap it:
